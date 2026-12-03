@@ -334,9 +334,13 @@
 /** @defgroup I2C_Private_Define I2C Private Define
   * @{
   */
-#define I2C_TIMEOUT_FLAG          35U         /*!< Timeout 35 ms             */
-#define I2C_TIMEOUT_BUSY_FLAG     25U         /*!< Timeout 25 ms             */
-#define I2C_TIMEOUT_STOP_FLAG     5U          /*!< Timeout 5 ms              */
+/* CO3009 local adaptation: bound internal waits as well as public Timeout.
+ * The RX final-byte path masks IRQs and uses I2C_TIMEOUT_FLAG, ignoring the
+ * caller's Timeout. Keep this shorter than the application's 10ms tick.
+ * Re-apply/verify this adaptation if replacing the vendor HAL driver. */
+#define I2C_TIMEOUT_FLAG          2U
+#define I2C_TIMEOUT_BUSY_FLAG     2U
+#define I2C_TIMEOUT_STOP_FLAG     2U
 #define I2C_NO_OPTION_FRAME       0xFFFF0000U /*!< XferOptions default value */
 
 /* Private define for @ref PreviousState usage */
